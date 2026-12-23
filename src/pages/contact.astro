@@ -1,0 +1,51 @@
+---
+import { booking } from '../data/navigation';
+import Layout from '../layouts/Layout.astro';
+import ContentHero from '../components/ContentHero.astro';
+
+const channels = [
+	{
+		label: 'Book a call',
+		value: '30-minute intro call',
+		href: booking,
+		note: 'Pick a time that works for you.',
+	},
+	{
+		label: 'Email',
+		value: 'patrick@sochworx.com',
+		href: 'mailto:patrick@sochworx.com',
+		note: 'Direct to Patrick, no gatekeeper.',
+	},
+	{
+		label: 'Phone',
+		value: '720-231-2367',
+		href: 'tel:+17202312367',
+		note: 'Billings, Montana, USA.',
+	},
+];
+---
+
+<Layout
+	title="SochWorx.com | Get In Touch Today"
+	description="Contact SochWorx today and let's start with a conversation about your performance marketing, customer growth, and measurement outcomes."
+>
+	<div class="bg-neutral-950 text-neutral-100 selection:bg-amber-500/20">
+		<ContentHero
+			pill="CONTACT"
+			title="Get In Touch With SochWorx Today"
+			description="Let's start with a conversation and build your performance marketing, customer growth, and measurement outcomes."
+		/>
+
+		<section class="max-w-6xl mx-auto px-6 py-20">
+			<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+				{channels.map((channel) => (
+					<a href={channel.href} target={channel.href.startsWith('http') ? '_blank' : undefined} rel={channel.href.startsWith('http') ? 'noopener noreferrer' : undefined} class="block p-5 sm:p-8 rounded-2xl bg-neutral-900/40 border border-neutral-800 hover:border-amber-500/50 transition-colors group">
+						<div class="text-xs font-mono uppercase tracking-widest text-amber-400 mb-4">{channel.label}</div>
+						<div class="text-lg font-semibold text-white mb-3 group-hover:text-amber-300 transition-colors whitespace-nowrap">{channel.value}</div>
+						<div class="text-sm text-neutral-400">{channel.note}</div>
+					</a>
+				))}
+			</div>
+		</section>
+	</div>
+</Layout>

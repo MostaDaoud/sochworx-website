@@ -1,0 +1,35 @@
+---
+const articles = [
+	{
+		topic: 'Digital Maturity',
+		title: '"Just Quickly Spin Up an MMM," and Other Great Advice You May Want to Ignore',
+		summary: 'Why marketing mix modeling sounds simple in pitch decks but requires baseline statistical criteria and discipline that most teams rush past.',
+		href: 'https://www.sochworx.com/post/just-quickly-spin-up-an-mmm-and-other-great-advice-you-may-want-to-ignore',
+	},
+	{
+		topic: 'Solution Design',
+		title: 'What is Composability, and What Does the Concept Mean for Your Business?',
+		summary: 'Deconstructing MACH architecture, microservices, and how to evaluate whether a composable approach fits your team’s bandwidth.',
+		href: 'https://www.sochworx.com/post/what-is-composability-and-what-does-the-composable-concept-mean-for-your-business',
+	},
+	{
+		topic: 'Technology Stack',
+		title: 'Why a Bundled Analytics, Testing & Personalization Solution May Be Right for You',
+		summary: 'Why monolith vs. composable is a spectrum, and how platforms like Amplitude deliver immediate time-to-value for lean organizations.',
+		href: 'https://www.sochworx.com/post/why-a-bundled-analytics-testing-and-personalization-solution-may-be-right-for-your-business',
+	},
+];
+---
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+	{articles.map((article) => (
+		<a href={article.href} target="_blank" rel="noopener noreferrer" class="p-6 rounded-2xl bg-neutral-900/40 border border-neutral-800 hover:border-amber-500/50 transition-all flex flex-col items-start justify-between group">
+			<div>
+				<div class="text-xs font-mono text-neutral-400 mb-3">{article.topic}</div>
+				<h3 class="text-lg font-semibold text-white mb-3 group-hover:text-amber-300 transition-colors leading-snug">{article.title}</h3>
+				<p class="text-sm text-neutral-400 leading-relaxed mb-6">{article.summary}</p>
+			</div>
+			<div class="text-xs font-mono text-amber-400">By Patrick Soch · Read article ↗</div>
+		</a>
+	))}
+</div>

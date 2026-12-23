@@ -1,0 +1,205 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ConsultationCTA from '../components/ConsultationCTA.astro';
+
+const milestones = [
+	{
+		year: '1999',
+		title: 'The Inception: Overture & $100/day',
+		desc: 'Started in digital marketing at Bid4vacations.com managing one of the very first pay-per-click search accounts on Overture before Google AdWords existed.'
+	},
+	{
+		year: '2001–2008',
+		title: 'Navigating Turbulence & Scale',
+		desc: 'Built through the dot-com crash, post-9/11 travel industry reset, and 2008 recession. Scaled and managed Google Ads accounts with over 1,000,000 keywords for major Hotels.com affiliates.'
+	},
+	{
+		year: '2010–2022',
+		title: 'Enterprise Measurement & the GMP Partner Practice',
+		desc: 'Designed media measurement, advertising technology, and digital analytics solutions for enterprise brands in North America and MENA regions and built the Google Marketing Platform (GMP) reseller partner practice at a major digital agency holding company.'
+	},
+	{
+		year: '2023–Present',
+		title: 'SochWorx & the Digital IQ Scorecard',
+		desc: 'Founded SochWorx to give mid-market and enterprise brands senior, direct-access consulting across performance marketing, digital analytics, capability building, and sustainable internal team enablement.'
+	}
+];
+
+const globalLocations = [
+	'United States', 'Dubai', 'Kuwait', 'Riyadh & Jeddah (KSA)', 'Cairo', 'London'
+];
+---
+
+<Layout 
+	title="About Patrick Soch & SochWorx | 25+ Years of Digital Marketing & Analytics"
+	description="We are a principal-led digital consultancy with 25+ years in digital marketing and enterprise analytics."
+>
+	<div class="relative overflow-hidden bg-neutral-950 min-h-screen text-neutral-100 selection:bg-amber-500/20 selection:text-amber-200">
+		<!-- Hero Section -->
+		<section class="max-w-7xl mx-auto px-4 sm:px-6 pt-16 pb-16 md:pt-24 md:pb-20">
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+				<!-- Left Column: Bio Header -->
+				<div class="lg:col-span-7">
+					<div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full text-xs font-mono bg-neutral-900/90 border border-neutral-800 text-amber-300 mb-6 shadow-inner">
+						<span class="w-2 h-2 rounded-full bg-amber-400"></span>
+						Founder & Principal Consultant
+					</div>
+
+					<h1 class="text-4xl sm:text-6xl font-bold tracking-tight text-white font-['Space_Grotesk'] leading-[1.1] mb-6">
+						Behind the data, there is always a <span class="bg-gradient-to-r from-amber-400 via-amber-200 to-amber-500 bg-clip-text text-transparent">human story.</span>
+					</h1>
+
+					<p class="text-lg sm:text-xl text-neutral-300 leading-relaxed font-normal mb-8">
+						I’m Patrick Soch. For over 25 years, I’ve run paid media, fixed measurement, and helped marketing teams own the numbers. No junior hand-offs — you work with me.
+					</p>
+
+					<div class="flex flex-wrap items-center gap-4 text-xs font-mono text-neutral-400">
+						<a 
+							href="https://www.linkedin.com/in/patricksoch" 
+							target="_blank" 
+							rel="noopener noreferrer"
+							class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-neutral-900 border border-neutral-800 hover:border-amber-500/50 hover:text-white transition-all text-neutral-200"
+						>
+							<svg class="w-4 h-4 fill-current text-[#0A66C2]" viewBox="0 0 24 24">
+								<path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.64a1.64 1.64 0 1 0 0 3.28 1.64 1.64 0 0 0 0-3.28Z" />
+							</svg>
+							<span>Connect on LinkedIn</span>
+						</a>
+						<a 
+							href="#origin-story" 
+							class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-neutral-900 border border-neutral-800 hover:border-neutral-700 transition-colors text-neutral-300"
+						>
+							Read Origin Story ↓
+						</a>
+					</div>
+				</div>
+
+				<!-- Right Column: Dual High-Res Photos -->
+				<div class="lg:col-span-5 flex justify-center">
+					<div class="relative w-full max-w-md">
+						<div class="rounded-3xl overflow-hidden border-2 border-neutral-800/90 shadow-2xl bg-neutral-900 aspect-square relative group">
+							<img 
+								src="/assets/patrick-about.jpg" 
+								alt="Patrick Soch, Founder and Principal Consultant" 
+								class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+							/>
+							<div class="absolute inset-0 bg-gradient-to-t from-neutral-950/80 via-transparent to-transparent"></div>
+							<div class="absolute bottom-6 left-6 right-6">
+								<div class="text-white font-['Space_Grotesk'] font-bold text-lg">Patrick Soch</div>
+								<div class="text-amber-400 font-mono text-xs">Founder & Principal Consultant • SochWorx</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Origin Story & Narrative -->
+		<section id="origin-story" class="max-w-4xl mx-auto px-4 sm:px-6 py-20 border-t border-neutral-900">
+			<div class="mb-12">
+				<h2 class="text-xs font-mono uppercase tracking-widest text-amber-400 mb-3">The Origin Story</h2>
+				<h3 class="text-3xl sm:text-4xl font-bold font-['Space_Grotesk'] text-white">
+					From a $100/day credit card in 1999 to enterprise measurement and the GMP partner practice
+				</h3>
+			</div>
+
+			<div class="space-y-6 text-neutral-300 text-base sm:text-lg leading-relaxed font-normal">
+				<p>
+					I started my digital marketing career in the <strong>fall of 1999</strong> at a small, fast-growing online travel startup called <em>Bid4vacations.com</em>. One morning, the CMO handed me a company credit card and asked if I wanted to manage this brand-new thing called pay-per-click advertising on a nascent search engine called <strong>Overture</strong>.
+				</p>
+				<p>
+					Managing that initial \$100/day budget kicked off a 25+ year journey through every major technological transformation in modern digital commerce.
+				</p>
+				<p class="p-6 rounded-2xl bg-neutral-900/60 border-l-4 border-amber-400 italic text-neutral-200">
+					"In my early roles, I experienced the dot-com bubble bursting, 9/11 completely resetting the travel industry, the 2008 financial crisis, and decades of shiny objects that came and went. What endured through all of it was simple: sound fundamentals and genuine business alignment."
+				</p>
+				<p>
+					Since that initiation, I have managed <strong>multi-million dollar paid search programs</strong>, overseen accounts with <strong>over 1,000,000 active keywords</strong> for major Hotels.com affiliates, designed media measurement and digital analytics solutions for <strong>enterprise brands in North America and MENA</strong>, and built the Google Marketing Platform (GMP) reseller partner practice at a major digital agency holding company.
+				</p>
+			</div>
+		</section>
+
+		<!-- Career Milestones Timeline -->
+		<section class="max-w-5xl mx-auto px-4 sm:px-6 py-20 border-t border-neutral-900">
+			<div class="max-w-2xl mb-14">
+				<h2 class="text-xs font-mono uppercase tracking-widest text-amber-400 mb-2">Track Record</h2>
+				<h3 class="text-3xl sm:text-4xl font-bold font-['Space_Grotesk'] text-white">
+					25 Years of Navigating Digital Complexity
+				</h3>
+			</div>
+
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+				{milestones.map((m) => (
+					<div class="p-8 rounded-2xl bg-neutral-900/40 border border-neutral-800/80 hover:border-amber-500/40 transition-all flex flex-col justify-between">
+						<div>
+							<span class="text-amber-400 font-mono text-sm font-bold block mb-3">{m.year}</span>
+							<h4 class="text-xl font-bold text-white font-['Space_Grotesk'] mb-3">{m.title}</h4>
+							<p class="text-neutral-400 text-sm leading-relaxed">{m.desc}</p>
+						</div>
+					</div>
+				))}
+			</div>
+		</section>
+
+		<!-- Global Footprint & Core Stance -->
+		<section class="max-w-7xl mx-auto px-4 sm:px-6 py-20 border-t border-neutral-900 bg-neutral-900/20">
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+				<div class="lg:col-span-5">
+					<div class="rounded-2xl overflow-hidden border border-neutral-800 aspect-square shadow-xl">
+						<img src="/assets/photos/patrick-google-dubai.jpg" alt="Patrick Soch speaking on GA4 measurement at Google's Dubai headquarters" class="w-full h-full object-cover object-center" />
+					</div>
+				</div>
+
+				<div class="lg:col-span-7">
+					<h2 class="text-xs font-mono uppercase tracking-widest text-amber-400 mb-3">Global Consulting Experience</h2>
+					<h3 class="text-3xl font-bold text-white font-['Space_Grotesk'] mb-6">
+						Advising brands across cultures, markets, and continents
+					</h3>
+					<p class="text-neutral-300 text-base leading-relaxed mb-6">
+						This journey has taken me to work on-site and remotely with executive teams across:
+					</p>
+					
+					<div class="flex flex-wrap gap-2.5 mb-8">
+						{globalLocations.map((loc) => (
+							<span class="px-3.5 py-1.5 rounded-lg bg-neutral-900 border border-neutral-800 text-xs font-mono text-amber-300">
+								📍 {loc}
+							</span>
+						))}
+					</div>
+
+					<p class="text-neutral-400 text-sm leading-relaxed">
+						Whether preparing your infrastructure for modern privacy-first tracking or diagnosing funnel drop-offs, SochWorx delivers senior-level strategic clarity and hands-on technical execution.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- Certifications -->
+		<section class="max-w-7xl mx-auto px-4 sm:px-6 py-20 border-t border-neutral-900">
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+				<div class="lg:col-span-4">
+					<h2 class="text-xs font-mono uppercase tracking-widest text-amber-400 mb-3">Certifications</h2>
+					<h3 class="text-3xl font-bold text-white">Credentials behind the opinion</h3>
+					<p class="text-neutral-400 text-sm leading-relaxed mt-4">Platform and AI training kept current, alongside 25+ years of hands-on practice.</p>
+				</div>
+				<div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
+					<div class="flex items-start gap-3 p-4 rounded-xl bg-neutral-900/40 border border-neutral-800/80 text-sm text-neutral-300"><span class="text-amber-400">✓</span><span>Generative AI Automation · Vanderbilt University (Coursera)</span></div>
+					<div class="flex items-start gap-3 p-4 rounded-xl bg-neutral-900/40 border border-neutral-800/80 text-sm text-neutral-300"><span class="text-amber-400">✓</span><span>AI Accelerator Course · U of Digital</span></div>
+					<div class="flex items-start gap-3 p-4 rounded-xl bg-neutral-900/40 border border-neutral-800/80 text-sm text-neutral-300"><span class="text-amber-400">✓</span><span>Google Analytics 4 Individual Certification · Google</span></div>
+					<div class="flex items-start gap-3 p-4 rounded-xl bg-neutral-900/40 border border-neutral-800/80 text-sm text-neutral-300"><span class="text-amber-400">✓</span><span>Consulting Partner, Technical Foundations Associate · Twilio-Segment</span></div>
+					<div class="flex items-start gap-3 p-4 rounded-xl bg-neutral-900/40 border border-neutral-800/80 text-sm text-neutral-300"><span class="text-amber-400">✓</span><span>Amplitude Foundations (Analytics) · Amplitude</span></div>
+					<div class="flex items-start gap-3 p-4 rounded-xl bg-neutral-900/40 border border-neutral-800/80 text-sm text-neutral-300"><span class="text-amber-400">✓</span><span>Amplitude Foundations (Experiment) · Amplitude</span></div>
+					<div class="flex items-start gap-3 p-4 rounded-xl bg-neutral-900/40 border border-neutral-800/80 text-sm text-neutral-300"><span class="text-amber-400">✓</span><span>Amplitude Foundations (Monetize) · Amplitude</span></div>
+					<div class="flex items-start gap-3 p-4 rounded-xl bg-neutral-900/40 border border-neutral-800/80 text-sm text-neutral-300"><span class="text-amber-400">✓</span><span>Amplitude Foundations (Data Management) · Amplitude</span></div>
+					<div class="flex items-start gap-3 p-4 rounded-xl bg-neutral-900/40 border border-neutral-800/80 text-sm text-neutral-300"><span class="text-amber-400">✓</span><span>Advanced Programmatic Course · StackAdapt</span></div>
+					<div class="flex items-start gap-3 p-4 rounded-xl bg-neutral-900/40 border border-neutral-800/80 text-sm text-neutral-300"><span class="text-amber-400">✓</span><span>Amazon AMC Clean Room Analytics Practitioner · Amazon</span></div>
+				</div>
+			</div>
+		</section>
+
+		<ConsultationCTA 
+			headline="Let’s start with a candid conversation."
+			subheadline="Book a direct 30-minute scoping call with Patrick Soch to discuss your performance marketing, data, or capability goals."
+		/>
+	</div>
+</Layout>

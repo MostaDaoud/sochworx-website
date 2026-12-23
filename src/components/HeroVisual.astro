@@ -1,0 +1,62 @@
+---
+// HeroVisual.astro — SochWorx Digital IQ Scorecard (sample format).
+// Each pillar shows Patrick's pillar question, an illustrative score, and a
+// "See Assessment Details" link to the matching pillar on the Digital Strategy page.
+import { digitalIqTitle, pillars, sampleOverallScore } from '../data/digitalIq';
+---
+
+<div class="relative w-full max-w-lg lg:max-w-none mx-auto">
+	<!-- Ambient Warm Glow Backdrop -->
+	<div class="absolute -inset-2 bg-gradient-to-tr from-amber-500/15 via-orange-500/5 to-transparent rounded-3xl blur-2xl -z-10 opacity-70"></div>
+
+	<div class="relative rounded-3xl border border-neutral-800/80 bg-neutral-950/80 backdrop-blur-xl p-6 sm:p-8 shadow-2xl space-y-5">
+
+		<!-- Header -->
+		<div class="border-b border-neutral-800/60 pb-4">
+			<div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+				<span class="inline-flex items-center gap-2 text-[10px] font-mono font-bold tracking-widest text-amber-300 bg-amber-500/10 border border-amber-500/25 px-2.5 py-1 rounded-md">
+					<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+					SAMPLE DELIVERABLE
+				</span>
+				<span class="text-xs font-mono text-neutral-400 uppercase tracking-wider">Illustrative scores</span>
+			</div>
+
+			<div class="flex items-baseline justify-between gap-3">
+				<h3 class="font-['Space_Grotesk'] font-bold text-white text-base">{digitalIqTitle}</h3>
+				<span class="text-xs font-mono text-amber-400 bg-amber-950/40 px-3 py-1 rounded-full border border-amber-500/20 whitespace-nowrap">
+					{sampleOverallScore} / 100
+				</span>
+			</div>
+			<p class="text-xs font-mono text-neutral-400 mt-1">Overall capability maturity across four pillars</p>
+		</div>
+
+		<!-- The four pillars -->
+		<div class="space-y-3">
+			{pillars.map((p) => (
+				<div class="p-4 rounded-2xl bg-neutral-900/40 border border-neutral-800/80 hover:border-amber-500/30 transition-colors">
+					<div class="flex items-center justify-between gap-3">
+						<span class="text-[11px] font-mono font-semibold text-amber-400 tracking-wider">{p.num} • {p.name.toUpperCase()}</span>
+						<span class="text-xs font-mono text-amber-300">{p.sampleScore}</span>
+					</div>
+					<div class="mt-2 h-1 w-full rounded-full bg-neutral-800 overflow-hidden">
+						<div class="h-full rounded-full bg-gradient-to-r from-amber-600 to-amber-300" style={`width:${p.sampleScore}%`}></div>
+					</div>
+					<p class="text-xs text-neutral-400 leading-relaxed mt-3">{p.question}</p>
+					<a
+						href={`/services/digital-strategy#${p.id}`}
+						class="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-400 hover:text-amber-300 border border-amber-500/30 hover:border-amber-400/60 rounded-full px-3 py-1 transition-colors"
+						aria-label={`See assessment details for the ${p.name} pillar`}
+					>
+						See Assessment Details <span aria-hidden="true">→</span>
+					</a>
+				</div>
+			))}
+		</div>
+
+		<!-- Signature -->
+		<div class="pt-3 border-t border-neutral-800/60 flex items-center justify-between text-[11px] font-mono">
+			<span class="text-neutral-400">Sample format · not a client result</span>
+			<a href="/services/digital-strategy" class="text-amber-400 font-semibold hover:text-amber-300">Our Approach →</a>
+		</div>
+	</div>
+</div>

@@ -1,0 +1,128 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ServiceHero from '../../components/ServiceHero.astro';
+import WhoIsThisFor from '../../components/WhoIsThisFor.astro';
+import ConsultationCTA from '../../components/ConsultationCTA.astro';
+import { digitalIqTitle, pillars } from '../../data/digitalIq';
+
+const strategyWork = [
+	'Digital marketing strategy and business alignment',
+	'Composable vs. bundled stack evaluation against team bandwidth',
+	'MarTech and CDP rationalization, including overlapping licenses',
+	'Integration and middleware blueprinting across CMS, CRM and analytics',
+	'Vendor-neutral RFP support and total cost of ownership modeling'
+];
+
+const deliverables = [
+	'Digital Capabilities Roadmap',
+	'4-Pillar Digital IQ Scorecard',
+	'Executive Gap & Bottleneck Analysis',
+	'Capex/Opex Prioritization Matrix',
+	'In-House Skills & Upskilling Plan'
+];
+
+const goodFit = [
+	'CEOs, CMOs and CTOs who want an independent read on digital maturity.',
+	'Leadership teams planning a re-platform or major stack decision.',
+	'Organizations where marketing and IT disagree about the data.',
+	'Companies that want to build in-house capability instead of permanent agency dependency.'
+];
+
+const badFit = [
+	'Teams seeking a checklist without interviewing internal stakeholders.',
+	'Organizations looking for a rubber stamp on a vendor already chosen.',
+	'Companies unwilling to invest in process and team enablement.'
+];
+---
+
+<Layout
+	title="Digital Strategy & Capability Building | SochWorx Digital IQ"
+	description="Digital strategy, business alignment and capability building, backed by the SochWorx Digital IQ diagnostic across technology, data, process and people."
+>
+	<div class="relative overflow-hidden bg-neutral-950 min-h-screen text-neutral-100 selection:bg-amber-500/20 selection:text-amber-200">
+		<ServiceHero
+			pill="DIGITAL STRATEGY & CAPABILITY BUILDING"
+			title="Digital Strategy &"
+			highlightWord="Capability Building"
+			description="Digital marketing strategy and business alignment, backed by the SochWorx Digital IQ diagnostic across Technology, Data, Process and People, so the roadmap is tied to commercial objectives."
+			deliveryTimeframe="2–3 Weeks Diagnostic"
+			engagementType="Direct Principal Engagement"
+		/>
+
+		<section class="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+			<div class="max-w-2xl mb-14">
+				<h2 class="text-xs font-mono uppercase tracking-widest text-amber-400 mb-2">{digitalIqTitle}</h2>
+				<h3 class="text-3xl sm:text-4xl text-white">Four pillars, one prioritized roadmap</h3>
+			</div>
+
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+				{pillars.map((p) => (
+					<div id={p.id} class="scroll-mt-28 p-8 rounded-2xl bg-neutral-900/40 border border-neutral-800/80 hover:border-amber-500/40 target:border-amber-500/70 transition-all">
+						<div class="text-amber-400 font-mono text-xs font-bold mb-3">PILLAR {p.num}</div>
+						<h4 class="text-xl font-semibold text-white mb-3">{p.name}</h4>
+						<p class="text-neutral-300 text-sm leading-relaxed mb-5">{p.question}</p>
+						<div class="border-t border-neutral-800/80 pt-4">
+							<div class="text-[11px] font-mono uppercase tracking-wider text-neutral-400 mb-3">What we assess</div>
+							<ul class="space-y-2">
+								{p.assesses.map((a) => (
+									<li class="flex items-start gap-2 text-sm text-neutral-400"><span class="text-amber-400 shrink-0">✓</span><span>{a}</span></li>
+								))}
+							</ul>
+						</div>
+					</div>
+				))}
+			</div>
+		</section>
+
+		<section class="max-w-7xl mx-auto px-4 sm:px-6 py-16 border-t border-neutral-900">
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+				<div class="lg:col-span-5">
+					<h2 class="text-xs font-mono uppercase tracking-widest text-amber-400 mb-2">Strategy & stack</h2>
+					<h3 class="text-3xl text-white mb-6">The decisions that outlast the campaign</h3>
+					<p class="text-neutral-300 text-sm leading-relaxed">
+						Strategy work is where stack choices, business alignment and capability building meet. The goal is a roadmap your team can actually execute, not a transformation program that stalls in year one.
+					</p>
+				</div>
+				<div class="lg:col-span-7">
+					<div class="p-8 rounded-3xl bg-neutral-900/60 border border-neutral-800 space-y-4">
+						{strategyWork.map((item) => (
+							<div class="flex items-start gap-3 text-sm text-neutral-200">
+								<span class="text-amber-400 font-bold shrink-0">✓</span>
+								<span>{item}</span>
+							</div>
+						))}
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="max-w-7xl mx-auto px-4 sm:px-6 py-16 border-t border-neutral-900 bg-neutral-900/20">
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+				<div class="lg:col-span-5">
+					<h2 class="text-xs font-mono uppercase tracking-widest text-amber-400 mb-2">Deliverables</h2>
+					<h3 class="text-3xl text-white mb-6">A roadmap tied to money</h3>
+					<p class="text-neutral-300 text-sm leading-relaxed">
+						Every recommendation carries a priority, an owner and a cost, so the roadmap survives the next budget cycle.
+					</p>
+				</div>
+				<div class="lg:col-span-7">
+					<div class="p-8 rounded-3xl bg-neutral-900/60 border border-neutral-800 space-y-4">
+						{deliverables.map((d) => (
+							<div class="flex items-start gap-3 text-sm text-neutral-200">
+								<span class="text-amber-400 font-bold shrink-0">✓</span>
+								<span>{d}</span>
+							</div>
+						))}
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<WhoIsThisFor goodFit={goodFit} badFit={badFit} />
+
+		<ConsultationCTA
+			headline="Build a capability roadmap your team can execute."
+			subheadline="Book a 30-minute scoping call with Patrick Soch to discuss your strategy, stack and capability goals."
+		/>
+	</div>
+</Layout>

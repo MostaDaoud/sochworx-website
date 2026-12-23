@@ -1,0 +1,66 @@
+---
+import { booking } from '../data/navigation';
+interface Props {
+	pill: string;
+	title: string;
+	highlightWord?: string;
+	description: string;
+	deliveryTimeframe?: string;
+	engagementType?: string;
+}
+
+const { 
+	pill, 
+	title, 
+	highlightWord = '', 
+	description,
+	deliveryTimeframe = '2–4 Weeks Diagnostic',
+	engagementType = 'Principal-Led Engagement'
+} = Astro.props;
+---
+
+<section class="relative pt-16 pb-16 md:pt-24 md:pb-20 overflow-hidden border-b border-neutral-900">
+	<!-- Background subtle ambient radial glow -->
+	<div class="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[350px] bg-gradient-to-b from-amber-500/10 via-amber-700/5 to-transparent blur-3xl -z-10 pointer-events-none"></div>
+
+	<div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+		<!-- Category pill -->
+		<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono bg-neutral-900/90 border border-neutral-800 text-amber-300 mb-6 shadow-inner">
+			<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+			{pill}
+		</div>
+
+		<!-- Title -->
+		<h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white font-['Space_Grotesk'] leading-[1.12] mb-6 max-w-4xl mx-auto">
+			{title} {highlightWord && <span class="bg-gradient-to-r from-amber-400 via-amber-200 to-amber-500 bg-clip-text text-transparent">{highlightWord}</span>}
+		</h1>
+
+		<!-- Description -->
+		<p class="text-lg sm:text-xl text-neutral-300 leading-relaxed font-normal mb-8 max-w-3xl mx-auto">
+			{description}
+		</p>
+
+		<!-- Engagement Metadata Badges -->
+		<div class="flex flex-wrap items-center justify-center gap-4 text-xs font-mono text-neutral-400 mb-8">
+			<div class="px-3 py-1.5 rounded-lg bg-neutral-900/70 border border-neutral-800 flex items-center gap-2">
+				<span class="text-amber-400">⏱</span> {deliveryTimeframe}
+			</div>
+			<div class="px-3 py-1.5 rounded-lg bg-neutral-900/70 border border-neutral-800 flex items-center gap-2">
+				<span class="text-amber-400">👤</span> {engagementType}
+			</div>
+			<div class="px-3 py-1.5 rounded-lg bg-neutral-900/70 border border-neutral-800 flex items-center gap-2">
+				<span class="text-emerald-400">●</span> Direct Access to Patrick Soch
+			</div>
+		</div>
+
+		<!-- Primary Action -->
+		<div class="flex flex-wrap items-center justify-center gap-4">
+			<a href={booking} target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 rounded-xl bg-amber-400 text-neutral-950 font-bold text-sm hover:bg-amber-300 transition-colors shadow-lg shadow-amber-500/10 font-['Space_Grotesk']">
+				Book a Scoping Call
+			</a>
+			<a href="/services" class="px-7 py-3.5 rounded-xl bg-neutral-900 border border-neutral-800 text-neutral-300 font-semibold text-sm hover:bg-neutral-800 hover:text-white transition-colors font-['Space_Grotesk']">
+				View All Capabilities
+			</a>
+		</div>
+	</div>
+</section>

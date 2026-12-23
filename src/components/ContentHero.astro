@@ -1,0 +1,22 @@
+---
+// ContentHero.astro — Shared header for resource and utility pages.
+interface Props {
+	pill: string;
+	title: string;
+	description: string;
+}
+
+const { pill, title, description } = Astro.props;
+---
+
+<section class="relative border-b border-neutral-900 overflow-hidden">
+	<div class="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[350px] bg-gradient-to-b from-amber-500/10 via-amber-700/5 to-transparent blur-3xl -z-10 pointer-events-none"></div>
+	<div class="max-w-5xl mx-auto px-4 sm:px-6 pt-20 pb-16 md:pt-28 md:pb-20 text-center">
+		<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono bg-neutral-900/90 border border-neutral-800 text-amber-300 mb-6">
+			<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+			{pill}
+		</div>
+		<h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-white leading-[1.1] mb-6">{title}</h1>
+		<p class="text-lg sm:text-xl text-neutral-300 leading-relaxed max-w-3xl mx-auto">{description}</p>
+	</div>
+</section>

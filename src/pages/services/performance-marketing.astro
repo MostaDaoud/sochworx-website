@@ -1,0 +1,150 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ServiceHero from '../../components/ServiceHero.astro';
+import WhoIsThisFor from '../../components/WhoIsThisFor.astro';
+import ConsultationCTA from '../../components/ConsultationCTA.astro';
+
+const pillars = [
+	{
+		num: '01',
+		title: 'Strategy & Planning',
+		desc: 'Channel mix, budget allocation and targets set against revenue, profit and customer value, with the measurement plan defined before spend goes live.'
+	},
+	{
+		num: '02',
+		title: 'Campaign/Account Management',
+		desc: 'Hands-on SEM (Search, PMax, Demand Gen & YouTube) and Paid Social: structure, bidding, budgets, creative and landing pages.'
+	},
+	{
+		num: '03',
+		title: 'Media Measurement & Marketing Analytics',
+		desc: 'Tracking, attribution and reporting tied to revenue and margin, so platform numbers and business numbers tell the same story.'
+	},
+	{
+		num: '04',
+		title: 'Optimization/Continuous Improvement',
+		desc: 'Ongoing tests and budget shifts against commercial outcomes, with the same senior operator in the account every week.'
+	}
+];
+
+const deliverables = [
+	'Strategy & Planning: Channel Mix, Budget Allocation & Targets',
+	'SEM Management: Search, PMax, Demand Gen & YouTube',
+	'Paid Social Management: Structure, Creative & Bidding',
+	'Media Measurement & Marketing Analytics Tied to Revenue',
+	'Continuous Optimization & Monthly Performance Review'
+];
+
+const goodFit = [
+	'Healthcare brands and online healthcare marketplaces with meaningful paid media spend.',
+	'Premium and luxury D2C brands where creative, targeting and experience must all earn their keep.',
+	'Lead-generation businesses that want qualified demand, not cheap form fills.',
+	'Marketing leaders who want a senior operator in the account rather than a junior agency team.'
+];
+
+const badFit = [
+	'Businesses with no working conversion path or tracking in place.',
+	'Teams wanting a one-off campaign setup with no ongoing optimization.',
+	'Organizations selecting a partner purely on the lowest management fee.'
+];
+---
+
+<Layout 
+	title="Performance Marketing | SEM, Paid Social & Measurement | SochWorx"
+	description="Senior-led performance marketing: strategy, SEM (Search, PMax, Demand Gen & YouTube), Paid Social, measurement and continuous optimization tied to revenue, profit and customer value."
+>
+	<div class="relative overflow-hidden bg-neutral-950 min-h-screen text-neutral-100 selection:bg-amber-500/20 selection:text-amber-200">
+		<ServiceHero 
+			pill="PERFORMANCE MARKETING"
+			title="Performance"
+			highlightWord="Marketing"
+			description="Senior-led Search Engine Marketing (Search, PMax, Demand Gen & YouTube) and Paid Social for healthcare and online healthcare marketplaces, premium D2C brands, and lead-generation businesses, measured against revenue, profit and customer value."
+			deliveryTimeframe="12+ Month Engagement"
+			engagementType="Direct Principal Engagement"
+		/>
+
+		<!-- The pillars of performance marketing -->
+		<section class="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+			<div class="max-w-2xl mb-14">
+				<h2 class="text-xs font-mono uppercase tracking-widest text-amber-400 mb-2">The pillars</h2>
+				<h3 class="text-3xl sm:text-4xl font-bold font-['Space_Grotesk'] text-white mb-4">
+					The critical components of performance marketing
+				</h3>
+				<p class="text-neutral-400 text-sm leading-relaxed">
+					We maintain a laser focus on the key areas that drive success. Every effort and investment is judged by how it contributes to your sustainable growth: revenue, profit, and customer value.
+				</p>
+			</div>
+
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+				{pillars.map((p) => (
+					<div class="p-8 rounded-2xl bg-neutral-900/40 border border-neutral-800/80 hover:border-amber-500/40 transition-all flex flex-col justify-between">
+						<div>
+							<span class="text-amber-400 font-mono text-sm font-bold block mb-4">PILLAR {p.num}</span>
+							<h4 class="text-xl font-bold text-white font-['Space_Grotesk'] mb-3">
+								{p.title.split('/').map((part, i) => (
+									<Fragment>{i > 0 && <>/<wbr /></>}{part}</Fragment>
+								))}
+							</h4>
+							<p class="text-neutral-400 text-sm leading-relaxed">{p.desc}</p>
+						</div>
+					</div>
+				))}
+			</div>
+		</section>
+
+		<section class="max-w-7xl mx-auto px-4 sm:px-6 py-16 border-t border-neutral-900">
+			<h2 class="text-xs font-mono uppercase tracking-widest text-amber-400 mb-6">Channels we manage</h2>
+			<div class="grid md:grid-cols-2 gap-8 text-sm text-neutral-300">
+				<div>
+					<h3 class="text-xl font-bold text-white mb-4">Performance Marketing</h3>
+					<ul class="list-disc pl-5 marker:text-amber-400 space-y-3">
+						<li id="sem" class="scroll-mt-48 target:text-amber-400">Search Engine Marketing (SEM): Search, PMax, Demand Gen &amp; YouTube</li>
+						<li id="paid-social" class="scroll-mt-64 target:text-amber-400">Paid Social</li>
+					</ul>
+				</div>
+				<div>
+					<h3 id="owned-media" class="scroll-mt-40 target:text-amber-400 text-xl font-bold text-white mb-4">Owned Media</h3>
+					<ul class="list-disc pl-5 marker:text-amber-400 space-y-3">
+						<li>Organic Search (SEO)</li>
+						<li>Answer engine and generative engine optimization (AEO/GEO)</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<!-- Deliverables -->
+		<section class="max-w-7xl mx-auto px-4 sm:px-6 py-16 border-t border-neutral-900 bg-neutral-900/20">
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+				<div class="lg:col-span-5">
+					<h2 class="text-xs font-mono uppercase tracking-widest text-amber-400 mb-2">What You Get</h2>
+					<h3 class="text-3xl font-bold font-['Space_Grotesk'] text-white mb-6">
+						Management, not maintenance
+					</h3>
+					<p class="text-neutral-300 text-sm leading-relaxed mb-6">
+						You get a senior practitioner inside the accounts every month: fixing structure, aligning creative and landing pages, and reporting against revenue, profit and customer value rather than vanity metrics.
+					</p>
+				</div>
+				<div class="lg:col-span-7">
+					<div class="p-8 rounded-3xl bg-neutral-900/60 border border-neutral-800 space-y-4">
+						{deliverables.map((d) => (
+							<div class="flex items-start gap-3 text-sm text-neutral-200">
+								<span class="text-amber-400 font-bold shrink-0">✓</span>
+								<span>{d}</span>
+							</div>
+						))}
+						<div class="pt-4 border-t border-neutral-800/80 text-xs font-mono text-neutral-400">
+							<span class="text-amber-400">Optional:</span> Incrementality testing is available on request and is not included by default.
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<WhoIsThisFor goodFit={goodFit} badFit={badFit} />
+
+		<ConsultationCTA 
+			headline="Put senior hands on your paid media."
+			subheadline="Book a 30-minute scoping call with Patrick Soch to review your accounts, your measurement, and where the next dollar should go."
+		/>
+	</div>
+</Layout>

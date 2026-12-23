@@ -1,0 +1,55 @@
+---
+import { booking } from '../data/navigation';
+interface Props {
+	headline?: string;
+	subheadline?: string;
+	buttonText?: string;
+}
+
+const { 
+	headline = 'Ready to make your marketing measurably better?',
+	subheadline = 'Book a direct, 30-minute scoping conversation with Patrick Soch. No sales intermediaries, no pitch deck — just a candid read on what to fix first.',
+	buttonText = 'Book an Intro Call'
+} = Astro.props;
+---
+
+<section id="book" class="max-w-7xl mx-auto px-4 sm:px-6 py-24 border-t border-neutral-900">
+	<div class="max-w-4xl mx-auto rounded-3xl bg-gradient-to-b from-neutral-900/90 via-neutral-900/60 to-neutral-900/40 border border-neutral-800 p-8 sm:p-14 text-center shadow-2xl relative overflow-hidden">
+		<div class="absolute top-0 right-0 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+
+		<div class="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-mono bg-amber-500/10 text-amber-400 border border-amber-500/20 mb-6">
+			Direct Principal Access • No Sales Intermediaries
+		</div>
+
+		<h2 class="text-3xl sm:text-5xl font-extrabold text-white font-['Space_Grotesk'] leading-tight mb-6">
+			{headline}
+		</h2>
+
+		<p class="text-neutral-300 text-base sm:text-lg max-w-2xl mx-auto mb-10 leading-relaxed font-normal">
+			{subheadline}
+		</p>
+
+		<div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+			<a 
+				href={booking}
+				target="_blank" 
+				rel="noopener noreferrer" 
+				class="w-full sm:w-auto px-8 py-4 rounded-xl bg-amber-400 text-neutral-950 font-bold text-sm hover:bg-amber-300 transition-all font-['Space_Grotesk'] shadow-lg shadow-amber-500/15 active:scale-95"
+			>
+				{buttonText} →
+			</a>
+			<a 
+				href="mailto:patrick@sochworx.com" 
+				class="w-full sm:w-auto px-8 py-4 rounded-xl bg-neutral-900 border border-neutral-800 text-neutral-300 font-semibold text-sm hover:bg-neutral-800 hover:text-white transition-colors font-['Space_Grotesk']"
+			>
+				Email Patrick Directly
+			</a>
+		</div>
+
+		<div class="mt-8 pt-6 border-t border-neutral-800/60 flex flex-wrap items-center justify-center gap-6 text-xs font-mono text-neutral-400">
+			<span>✓ 30-Min Discovery</span>
+			<span>✓ NDA Signed upon Request</span>
+			<span>✓ Actionable Scope Proposal</span>
+		</div>
+	</div>
+</section>

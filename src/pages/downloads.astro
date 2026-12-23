@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContentHero from '../components/ContentHero.astro';
+---
+
+<Layout
+	title="Downloads | SochWorx"
+	description="Useful resources for marketers, content writers, and data nerds."
+>
+	<div class="bg-neutral-950 text-neutral-100 selection:bg-amber-500/20">
+		<ContentHero
+			pill="RESOURCES / DOWNLOADS"
+			title="Downloads"
+			description="Useful resources for marketers, content writers, and data nerds."
+		/>
+
+		<section class="max-w-4xl mx-auto px-6 py-20 text-center">
+			<div class="rounded-3xl border border-neutral-800 bg-neutral-900/30 p-10 sm:p-14">
+				<h2 class="text-3xl text-white mb-4">Ask for the resource you need.</h2>
+				<p class="text-neutral-400 leading-relaxed max-w-xl mx-auto mb-8">
+					Paid media audit checklist, measurement checklist, or a sample Digital IQ report. Email directly and it will be sent over.
+				</p>
+				<a href="mailto:patrick@sochworx.com?subject=Resource%20request" class="inline-flex px-7 py-3 rounded-full bg-amber-400 text-neutral-950 font-semibold text-sm hover:bg-amber-300 transition-colors">Request a resource →</a>
+			</div>
+		</section>
+	</div>
+</Layout>

@@ -1,0 +1,128 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ConsultationCTA from '../../components/ConsultationCTA.astro';
+
+const services = [
+	{
+		number: '01',
+		title: 'Performance Marketing',
+		slug: 'performance-marketing',
+		badge: 'SEM • Paid Social • Owned Media',
+		summary: 'Campaign planning, account management and measurement for healthcare marketplaces, premium D2C brands and lead-generation businesses.',
+		deliverables: ['SEM: Search, PMax, Demand Gen & YouTube', 'Paid Social', 'Owned Media: Organic Search (SEO) and AEO/GEO', 'Monthly Performance Reviews'],
+		entryPoints: ['Paid Media Account Audit', 'SEO Visibility Audit', 'AEO Visibility Audit'],
+		timeline: '12+ Month Engagement'
+	},
+	{
+		number: '02',
+		title: 'Media Measurement',
+		slug: 'media-measurement',
+		badge: 'Tagging • Consent • Server-Side',
+		summary: 'Client-side and server-side data collection, tag governance and consent management across Segment, Google Tag Manager and MetaRouter.',
+		deliverables: ['Site Tagging Implementation', 'Consent Management Platform', 'Server-Side Data Collection', 'Segment / Google Tag Manager / MetaRouter Integration'],
+		entryPoints: ['Data Collection & Site Tagging Audit', 'Consent Management Audit'],
+		timeline: '2–4 Weeks Diagnostic'
+	},
+	{
+		number: '03',
+		title: 'Digital Analytics',
+		slug: 'digital-analytics',
+		badge: 'GA4 • Amplitude • Modeling',
+		summary: 'Analytics requirements, GA4 and Amplitude implementation, experiments, guides and surveys, then analysis and forecasting on data you can trust.',
+		deliverables: ['Data Strategy', 'Analytics Requirements & Solution Design', 'Analytics Implementation', 'Data Analysis, Modeling & Forecasting'],
+		entryPoints: ['Data Maturity Audit'],
+		timeline: '4–8 Weeks Implementation'
+	},
+	{
+		number: '04',
+		title: 'Digital Strategy & Capabilities',
+		slug: 'digital-strategy',
+		badge: 'Strategy • Alignment • Capability',
+		summary: 'Digital marketing strategy and business alignment, backed by the SochWorx Digital IQ diagnostic, plus the stack and vendor decisions that follow.',
+		deliverables: ['Digital Capabilities Roadmap', '4-Pillar Digital IQ Scorecard', 'Business Alignment & Prioritization', 'Stack & Vendor Decision Support'],
+		entryPoints: ['Digital Maturity (Digital IQ) Audit Scorecard'],
+		timeline: '2–3 Weeks Diagnostic'
+	}
+];
+---
+
+<Layout 
+	title="Services | Performance Marketing, Measurement, Analytics & Strategy"
+	description="Four service lines: performance marketing, media measurement, digital analytics and digital strategy, delivered senior-led with Patrick Soch."
+>
+	<div class="relative overflow-hidden bg-neutral-950 min-h-screen text-neutral-100 selection:bg-amber-500/20 selection:text-amber-200">
+		<!-- Header -->
+		<section class="max-w-7xl mx-auto px-4 sm:px-6 pt-16 pb-12 md:pt-24 md:pb-16 text-center">
+			<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono bg-neutral-900/90 border border-neutral-800 text-amber-300 mb-6">
+				Senior-Led • Commercially Focused
+			</div>
+			<h1 class="text-4xl sm:text-6xl font-bold tracking-tight text-white font-['Space_Grotesk'] mb-6">
+				Four lines. <span class="bg-gradient-to-r from-amber-400 via-amber-200 to-amber-500 bg-clip-text text-transparent">One senior operator.</span>
+			</h1>
+			<p class="text-lg sm:text-xl text-neutral-300 max-w-2xl mx-auto leading-relaxed font-normal">
+				Performance marketing, media measurement, digital analytics and strategy, run directly by Patrick Soch, with no junior hand-offs and no one else touching your account.
+			</p>
+		</section>
+
+		<!-- Services Grid -->
+		<section class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+				{services.map((s) => (
+					<div class="p-8 sm:p-10 rounded-3xl bg-neutral-900/40 border border-neutral-800/90 hover:border-amber-500/50 transition-all flex flex-col justify-between group shadow-lg">
+						<div>
+							<div class="flex items-center justify-between mb-6">
+								<span class="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-400 flex items-center justify-center font-mono font-bold text-lg border border-amber-500/20 group-hover:bg-amber-500/20 transition-colors">
+									{s.number}
+								</span>
+								<span class="text-[11px] font-mono px-3 py-1 rounded-full bg-neutral-800/80 text-neutral-300 border border-neutral-700/60">
+									{s.badge}
+								</span>
+							</div>
+
+							<h2 class="text-2xl font-bold text-white font-['Space_Grotesk'] mb-4 group-hover:text-amber-300 transition-colors">
+								{s.title}
+							</h2>
+
+							<p class="text-neutral-400 text-sm leading-relaxed mb-8">
+								{s.summary}
+							</p>
+
+							<div class="border-t border-neutral-800/80 pt-6 mb-6">
+								<div class="text-xs font-mono uppercase tracking-wider text-neutral-400 mb-3">Key Deliverables:</div>
+								<ul class="space-y-2 text-xs font-mono text-neutral-300">
+									{s.deliverables.map((d) => (
+										<li class="flex items-center gap-2">
+											<span class="text-amber-400">✓</span> {d}
+										</li>
+									))}
+								</ul>
+							</div>
+
+							<div class="border-t border-neutral-800/80 pt-6 mb-8">
+								<div class="text-xs font-mono uppercase tracking-wider text-neutral-400 mb-3">Entry Points:</div>
+								<div class="flex flex-wrap gap-2">
+									{s.entryPoints.map((e) => (
+										<span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-neutral-950/60 border border-neutral-700/60 text-neutral-300">{e}</span>
+									))}
+								</div>
+							</div>
+						</div>
+
+						<div class="flex items-center justify-between pt-6 border-t border-neutral-800/80">
+							<span class="text-xs font-mono text-neutral-400">⏱ {s.timeline}</span>
+							<a 
+								href={`/services/${s.slug}`}
+								class="inline-flex items-center gap-2 text-sm font-bold text-amber-400 group-hover:text-amber-300 font-['Space_Grotesk'] group-hover:translate-x-1 transition-all"
+							>
+								<span>Deep Dive & Scope</span>
+								<span>→</span>
+							</a>
+						</div>
+					</div>
+				))}
+			</div>
+		</section>
+
+		<ConsultationCTA />
+	</div>
+</Layout>

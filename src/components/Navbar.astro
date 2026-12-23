@@ -1,0 +1,146 @@
+---
+import { booking, marketing, services, channels, nav } from '../data/navigation';
+const callStyle = 'rounded-xl bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold px-3 sm:px-5 py-3 text-sm whitespace-nowrap';
+---
+
+<header id="site-header" class="sticky top-0 z-50 border-b border-neutral-800 bg-neutral-950/95 backdrop-blur-xl font-['Plus_Jakarta_Sans']">
+	<div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 lg:h-20 flex items-center justify-between gap-3">
+		<a href="/" aria-label="SochWorx home" class="flex items-center min-h-11 min-w-0">
+			<img src="/assets/logo-light.png" alt="SochWorx" width="578" height="84" class="w-52 sm:w-64 lg:w-52 xl:w-64" />
+		</a>
+		<a href={booking} target="_blank" rel="noopener noreferrer" class:list={[callStyle, 'lg:hidden ml-auto']}>Book a Call</a>
+		<button type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Toggle navigation"
+			class="lg:hidden group shrink-0 p-3 border border-neutral-800 rounded-xl text-white">
+			<svg class="size-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+				<path class="group-aria-expanded:hidden" d="M3 5h18M3 12h18M3 19h18" />
+				<path class="hidden group-aria-expanded:block" d="M5 5l14 14M5 19L19 5" />
+			</svg>
+		</button>
+		<nav id="site-nav" aria-label="Main navigation" class="hidden lg:flex lg:items-center gap-5 xl:gap-7 font-medium text-neutral-200 lg:text-sm">
+			{nav.map(item => item.href ? (
+				<a class="main-link" href={item.href}>{item.label}</a>
+			) : (
+				<details name="main-nav" class="relative">
+					<summary class="main-link cursor-pointer list-none gap-1.5">
+						{item.label}
+						<svg aria-hidden="true" class="size-4 motion-safe:transition-transform" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+							<path d="m3 6 5 5 5-5" />
+						</svg>
+					</summary>
+					<div class:list={['panel', item.services ? 'lg:w-[38rem] lg:-left-8' : 'lg:w-56 lg:-left-4']}>
+						{item.services ? (
+							<>
+								<div class="lg:grid lg:grid-cols-2 lg:gap-x-4">
+									<div class="lg:border-r border-neutral-800 lg:pr-4">
+										<a href={marketing} class="service">
+											{services[0].label}
+											<span>{services[0].description}</span>
+										</a>
+										<div class="ml-3 pl-2 border-l border-amber-400/40 text-neutral-300">
+											{channels.map(link => <a href={link.href}>{link.label}</a>)}
+										</div>
+									</div>
+									<div>
+										{services.slice(1).map(link => (
+											<a class="service" href={link.href}>{link.label}<span>{link.description}</span></a>
+										))}
+									</div>
+								</div>
+								<div class="mt-2 border-t border-neutral-800 pt-2">
+									<a href="/services" class="text-amber-400">All services →</a>
+								</div>
+							</>
+						) : item.links?.map(link => <a href={link.href}>{link.label}</a>)}
+					</div>
+				</details>
+			))}
+		</nav>
+		<a href={booking} target="_blank" rel="noopener noreferrer" class:list={[callStyle, 'hidden lg:block']}>Book a Call <span aria-hidden="true">→</span></a>
+	</div>
+</header>
+
+<style>
+	header :focus-visible { outline: 2px solid var(--color-amber-400); outline-offset: 2px; }
+	.main-link { display: flex; align-items: center; justify-content: space-between; min-height: 3rem; }
+	summary::-webkit-details-marker { display: none; }
+	details[open] svg { transform: rotate(180deg); }
+	.main-link:hover, details[open] summary, details:has([aria-current]) summary, nav [aria-current] {
+		color: var(--color-amber-400);
+	}
+	.panel { padding: .75rem; font-size: .875rem; background: var(--color-neutral-950); }
+	.panel a { display: block; min-height: 2.75rem; padding: .7rem .75rem; border-radius: .5rem; }
+	.panel a:hover, .panel a[aria-current] { background: var(--color-neutral-900); color: var(--color-amber-300); }
+	.service { font-weight: 700; }
+	.service span { display: block; margin-top: .25rem; color: var(--color-neutral-400); font-size: .8125rem; font-weight: 400; }
+	@media (width >= 64rem) {
+		header[data-compact] { margin-bottom: 1rem; }
+		header[data-compact] > div { height: 4rem; }
+		.panel {
+			position: absolute; top: 100%; max-height: calc(100dvh - 5rem); overflow-y: auto;
+			border: 1px solid var(--color-neutral-800); border-radius: 1rem; box-shadow: 0 18px 40px #0008;
+		}
+	}
+	@media (width < 64rem) {
+		button[aria-expanded="true"] + nav {
+			display: block; position: absolute; inset: 100% 0 auto; max-height: calc(100dvh - 4rem - 1px);
+			background: var(--color-neutral-950); overflow-y: auto; overscroll-behavior: contain;
+			padding: .5rem 1.25rem 1.5rem; border-block: 1px solid var(--color-neutral-800);
+		}
+		.main-link { border-bottom: 1px solid var(--color-neutral-800); }
+		.panel { padding: .25rem 0; }
+		.service span { display: none; }
+	}
+</style>
+
+<script>
+	const header = document.querySelector<HTMLElement>('#site-header')!;
+	const toggle = header.querySelector('button')!;
+	const nav = header.querySelector('nav')!;
+	const desktop = matchMedia('(min-width: 64rem)');
+	function updateHeader() {
+		header.toggleAttribute('data-compact', window.scrollY > 80);
+	}
+	updateHeader();
+	window.addEventListener('scroll', updateHeader, { passive: true });
+	function closeMenu() {
+		nav.querySelectorAll('details').forEach(group => group.open = false);
+		toggle.setAttribute('aria-expanded', 'false');
+	}
+	toggle.addEventListener('click', () => {
+		if (toggle.getAttribute('aria-expanded') === 'true') closeMenu();
+		else toggle.setAttribute('aria-expanded', 'true');
+	});
+	desktop.addEventListener('change', closeMenu);
+	document.addEventListener('click', event => {
+		const target = event.target as Element;
+		if (!header.contains(target) || target.closest('a')) closeMenu();
+	});
+	header.addEventListener('focusout', event => {
+		const next = event.relatedTarget;
+		if (!(next instanceof Node)) return;
+		if (!header.contains(next)) closeMenu();
+		const group = nav.querySelector<HTMLDetailsElement>('details[open]');
+		if (desktop.matches && group && !group.contains(next)) group.open = false;
+	});
+	header.addEventListener('keydown', event => {
+		if (event.key !== 'Escape') return;
+		const group = nav.querySelector<HTMLDetailsElement>('details[open]');
+		if (group) {
+			group.open = false;
+			group.querySelector('summary')?.focus();
+		} else if (!desktop.matches) {
+			closeMenu();
+			toggle.focus();
+		}
+	});
+	function highlightLocation() {
+		const path = location.pathname.replace(/\/$/, '') || '/';
+		const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>('a'));
+		links.forEach(link => link.removeAttribute('aria-current'));
+		const section = links.find(link => link.hash && link.pathname === path && link.hash === location.hash);
+		if (section) section.setAttribute('aria-current', 'location');
+		else links.find(link => link.getAttribute('href') === path)?.setAttribute('aria-current', 'page');
+	}
+	highlightLocation();
+	window.addEventListener('hashchange', highlightLocation);
+</script>

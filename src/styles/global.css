@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+/* Editorial display face for headings, matching the photography-led direction. */
+h1, h2, h3, h4 {
+	font-family: 'Playfair Display', Georgia, serif;
+	text-wrap: balance;
+}
+
+html {
+	scroll-padding-top: 5.5rem;
+}
+
+:where(a, button, summary):focus-visible {
+	outline: 2px solid var(--color-amber-300);
+	outline-offset: 3px;
+}
+
+/* Give short standalone links the same minimum tap height as buttons. */
+@layer base {
+	main a, footer a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after {
+		transition-duration: 0s !important;
+		animation-duration: 0s !important;
+	}
+}

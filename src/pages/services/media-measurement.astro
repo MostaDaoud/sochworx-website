@@ -1,0 +1,114 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ServiceHero from '../../components/ServiceHero.astro';
+import WhoIsThisFor from '../../components/WhoIsThisFor.astro';
+import ConsultationCTA from '../../components/ConsultationCTA.astro';
+
+const modules = [
+	{
+		step: '01',
+		title: 'Data Collection Design',
+		desc: 'Client-side and server-side collection mapped to the questions the business needs answered, with a documented event and data-layer specification your engineers can build against.'
+	},
+	{
+		step: '02',
+		title: 'Tagging Implementation',
+		desc: 'Google Tag Manager and server-side containers built cleanly: no duplicate triggers, no broken variables, and a data layer that stays maintainable after handover.'
+	},
+	{
+		step: '03',
+		title: 'Consent Management',
+		desc: 'Consent management platform implementation and verification, so collection stays compliant without silently losing the data the business relies on.'
+	},
+	{
+		step: '04',
+		title: 'Platform Integration',
+		desc: 'Segment, MetaRouter and warehouse destinations wired to a single source of truth, so channel platforms and analytics report from the same definitions.'
+	}
+];
+
+const deliverables = [
+	'Site Tagging Implementation',
+	'Consent Management Platform Implementation',
+	'Event & Data-Layer Specification',
+	'Server-Side Container Blueprint',
+	'Consent & Data Collection Audit'
+];
+
+const goodFit = [
+	'Brands whose channel platforms, GA4 and CRM never quite agree on the numbers.',
+	'Teams implementing consent management and worried about losing measurable signal.',
+	'Organizations moving collection server-side to survive ad blockers and browser restrictions.',
+	'Marketing and engineering teams that need one documented data contract between them.'
+];
+
+const badFit = [
+	'Businesses with no live site, traffic or active marketing spend.',
+	'Teams looking for a plugin install with no engineering involvement.',
+	'Organizations unwilling to document events before implementation.'
+];
+---
+
+<Layout
+	title="Media Measurement | Tagging, Consent & Server-Side Data | SochWorx"
+	description="Media measurement built on clean collection: site tagging, consent management, server-side containers, and Segment, Google Tag Manager and MetaRouter integration."
+>
+	<div class="relative overflow-hidden bg-neutral-950 min-h-screen text-neutral-100 selection:bg-amber-500/20 selection:text-amber-200">
+		<ServiceHero
+			pill="MEDIA MEASUREMENT"
+			title="Media Measurement That"
+			highlightWord="Holds Up"
+			description="Client-side and server-side data collection, tag governance and consent management across Segment, Google Tag Manager and MetaRouter, so every channel reports from the same trustworthy source."
+			deliveryTimeframe="2–4 Weeks Diagnostic & Implementation"
+			engagementType="Direct Principal Engagement"
+		/>
+
+		<section class="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+			<div class="max-w-2xl mb-14">
+				<h2 class="text-xs font-mono uppercase tracking-widest text-amber-400 mb-2">What we build</h2>
+				<h3 class="text-3xl sm:text-4xl text-white">Collection you can defend</h3>
+			</div>
+
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+				{modules.map((m) => (
+					<div class="p-8 rounded-2xl bg-neutral-900/40 border border-neutral-800/80 hover:border-amber-500/40 transition-all flex flex-col justify-between">
+						<div>
+							<span class="text-amber-400 font-mono text-sm font-bold block mb-4">PHASE {m.step}</span>
+							<h4 class="text-xl font-semibold text-white mb-3">{m.title}</h4>
+							<p class="text-neutral-400 text-sm leading-relaxed">{m.desc}</p>
+						</div>
+					</div>
+				))}
+			</div>
+		</section>
+
+		<section class="max-w-7xl mx-auto px-4 sm:px-6 py-16 border-t border-neutral-900 bg-neutral-900/20">
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+				<div class="lg:col-span-5">
+					<h2 class="text-xs font-mono uppercase tracking-widest text-amber-400 mb-2">Deliverables</h2>
+					<h3 class="text-3xl text-white mb-6">Implementation, not advice</h3>
+					<p class="text-neutral-300 text-sm leading-relaxed mb-6">
+						You get the working implementation and the documentation behind it, so the next analyst or engineer can pick it up without reverse-engineering a container.
+					</p>
+				</div>
+				<div class="lg:col-span-7">
+					<div class="p-8 rounded-3xl bg-neutral-900/60 border border-neutral-800 space-y-4">
+						{deliverables.map((d) => (
+							<div class="flex items-start gap-3 text-sm text-neutral-200">
+								<span class="text-amber-400 font-bold shrink-0">✓</span>
+								<span>{d}</span>
+							</div>
+						))}
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<WhoIsThisFor goodFit={goodFit} badFit={badFit} />
+
+		<ConsultationCTA
+			headline="Make your measurement trustworthy."
+			subheadline="Book a 30-minute scoping call with Patrick Soch to review your tagging, consent and data collection."
+		/>
+	</div>
+</Layout>

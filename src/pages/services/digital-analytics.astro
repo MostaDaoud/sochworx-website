@@ -1,0 +1,114 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ServiceHero from '../../components/ServiceHero.astro';
+import WhoIsThisFor from '../../components/WhoIsThisFor.astro';
+import ConsultationCTA from '../../components/ConsultationCTA.astro';
+
+const modules = [
+	{
+		step: '01',
+		title: 'Analytics Requirements & Solution Design',
+		desc: 'Start from the decisions the business needs to make, then specify the events, dimensions and reports that support them. No default vendor schema that buries the useful question.'
+	},
+	{
+		step: '02',
+		title: 'Analytics Implementation',
+		desc: 'GA4 and Amplitude implemented against that specification, with a governed event dictionary and QA before anyone builds a dashboard on top.'
+	},
+	{
+		step: '03',
+		title: 'Amplitude Experiments & Guides',
+		desc: 'Experiments, guides and surveys configured so product and marketing teams can test what matters without waiting on an analyst for every change.'
+	},
+	{
+		step: '04',
+		title: 'Data Analysis, Modeling & Forecasting',
+		desc: 'Analysis and forecasting on top of clean data: conversion and funnel diagnostics, attribution where it is defensible, and media mix modeling only where the data can support it.'
+	}
+];
+
+const deliverables = [
+	'Data Strategy',
+	'Analytics Requirements & Solution Design',
+	'Analytics Implementation',
+	'Data Analysis, Modeling & Forecasting',
+	'Executive Reporting & Dashboard Specifications'
+];
+
+const goodFit = [
+	'Brands whose GA4 or Amplitude data cannot answer basic revenue questions.',
+	'Teams migrating from Universal Analytics or a legacy analytics stack.',
+	'Product and marketing teams that need experiments and guides wired to clean data.',
+	'Leaders who want modeling and forecasting only where the inputs can support it.'
+];
+
+const badFit = [
+	'Early-stage projects with no traffic or active digital marketing.',
+	'Teams looking for a dashboard tool with no implementation work.',
+	'Organizations unwilling to define business requirements before instrumenting.'
+];
+---
+
+<Layout
+	title="Digital Analytics | GA4 & Amplitude Implementation | SochWorx"
+	description="Digital analytics built around business questions: requirements and solution design, GA4 and Amplitude implementation, experiments, and defensible analysis and forecasting."
+>
+	<div class="relative overflow-hidden bg-neutral-950 min-h-screen text-neutral-100 selection:bg-amber-500/20 selection:text-amber-200">
+		<ServiceHero
+			pill="DIGITAL ANALYTICS"
+			title="Digital Analytics That"
+			highlightWord="Answers Questions"
+			description="GA4 and Amplitude implemented around the questions your business actually needs answered, from requirements and instrumentation through experiments, guides and forecasting."
+			deliveryTimeframe="4–8 Weeks Implementation"
+			engagementType="Direct Principal Engagement"
+		/>
+
+		<section class="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+			<div class="max-w-2xl mb-14">
+				<h2 class="text-xs font-mono uppercase tracking-widest text-amber-400 mb-2">How it runs</h2>
+				<h3 class="text-3xl sm:text-4xl text-white">From requirements to answers</h3>
+			</div>
+
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+				{modules.map((m) => (
+					<div class="p-8 rounded-2xl bg-neutral-900/40 border border-neutral-800/80 hover:border-amber-500/40 transition-all flex flex-col justify-between">
+						<div>
+							<span class="text-amber-400 font-mono text-sm font-bold block mb-4">PHASE {m.step}</span>
+							<h4 class="text-xl font-semibold text-white mb-3">{m.title}</h4>
+							<p class="text-neutral-400 text-sm leading-relaxed">{m.desc}</p>
+						</div>
+					</div>
+				))}
+			</div>
+		</section>
+
+		<section class="max-w-7xl mx-auto px-4 sm:px-6 py-16 border-t border-neutral-900 bg-neutral-900/20">
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+				<div class="lg:col-span-5">
+					<h2 class="text-xs font-mono uppercase tracking-widest text-amber-400 mb-2">Deliverables</h2>
+					<h3 class="text-3xl text-white mb-6">The work, in your hands</h3>
+					<p class="text-neutral-300 text-sm leading-relaxed mb-6">
+						Not a slide deck. You get the implemented analytics, the event dictionary, the reporting specifications and the analysis that follows.
+					</p>
+				</div>
+				<div class="lg:col-span-7">
+					<div class="p-8 rounded-3xl bg-neutral-900/60 border border-neutral-800 space-y-4">
+						{deliverables.map((d) => (
+							<div class="flex items-start gap-3 text-sm text-neutral-200">
+								<span class="text-amber-400 font-bold shrink-0">✓</span>
+								<span>{d}</span>
+							</div>
+						))}
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<WhoIsThisFor goodFit={goodFit} badFit={badFit} />
+
+		<ConsultationCTA
+			headline="Make your analytics answer the questions that matter."
+			subheadline="Book a 30-minute scoping call with Patrick Soch to review your GA4 or Amplitude setup."
+		/>
+	</div>
+</Layout>

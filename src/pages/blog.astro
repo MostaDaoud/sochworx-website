@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContentHero from '../components/ContentHero.astro';
+import ArticleGrid from '../components/ArticleGrid.astro';
+---
+
+<Layout
+	title="Articles, Videos & Podcast Episodes | SochWorx"
+	description="Articles, videos, reels and podcast episodes focused on helping brands drive growth and profitability through performance marketing, customer engagement and stronger measurement."
+>
+	<div class="bg-neutral-950 text-neutral-100 selection:bg-amber-500/20">
+		<ContentHero
+			pill="RESOURCES / BLOG"
+			title="Perspectives & Analysis"
+			description="Candid thoughts on performance marketing, media measurement, and the numbers behind them."
+		/>
+
+		<section class="max-w-7xl mx-auto px-6 py-20">
+			<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+				<h2 class="text-3xl text-white">From the archive</h2>
+				<a href="https://www.sochworx.com/blog" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-amber-400 hover:underline">Full archive on sochworx.com →</a>
+			</div>
+
+			<ArticleGrid />
+		</section>
+	</div>
+</Layout>
